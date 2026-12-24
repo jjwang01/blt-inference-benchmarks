@@ -168,3 +168,36 @@ Each script is self-contained against the checkpoints above:
 `quality_results*.json`, `quality_generations*.json`,
 `serving_results.json`, `serving2_results.json`. Charts:
 `make_charts.py`. Pin `transformers==4.57.3`.
+
+## Speculative decoding
+
+`spec_decode.py` / `spec_results.json`. Draft k bytes, verify
+`[pending] + draft` in one parallel chunk through the full model (global
+queries only for patches ending in the chunk), accept longest
+argmax-matching prefix + bonus byte; rollback nearly free (byte caches
+overwritten next chunk, rejected global slots invalidated). Two drafts:
+patcher LM (entropy model alone as byte LM, graphed 1.4ms/step) and
+stale-global (patcher+encoder+decoder with global state frozen, 3.1ms/step).
+L40S, bf16, 225B prompt, greedy 128B, decode-only B/s, exact vs reference.
+
+| Cell | B/s | vs exact | Mean new/round |
+|---|---:|---:|---:|
+| BLT-1B patcher k8 | **242** | 228 split-graph (+6%) | 5.29 |
+| BLT-1B patcher k4 | 224 | -2% | 3.63 |
+| BLT-1B stale k8 | 186 | -18% | 6.68 |
+| BLT-7B patcher k8 | **142** | 120 split-graph (+18%) | 5.29 |
+| BLT-7B stale k8 | 129 | +8% | 6.35 |
+
+Acceptance: patcher 0.78/0.64/0.48/0.31 at k=2/4/8/16; stale higher
+(0.90/0.85/0.77/0.56) but draft costs 2.2x, so stale loses. Exactness:
+identical to split-graph reference in optimized cells (one bf16 near-tie
+divergence in sweep at k<8). Batch-8 modeled from measured components:
+819 agg B/s vs 808 baseline before ragged overhead — no batched win.
+
+Diagnosis: acceptance is not the problem, verify cost is. Verify chunk
+~10.4ms (1B) / 25.7ms (7B) regardless of k — global weight reads, padded
+global queries, hash gathers. Spec wins more at 7B because exact steps
+get pricier while the patcher draft doesn't. Batched exact decode already
+amortizes weight reads across rows, leaving speculation nothing to
+reclaim: the same structural wall. Next levers: cheaper verify (unpadded
+global queries, fused hash/cross-attention), distilled draft, tree drafting.
