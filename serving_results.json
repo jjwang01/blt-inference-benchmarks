@@ -1,0 +1,27 @@
+{
+ "gpu": "NVIDIA L40S 48GB", "dtype": "bf16", "prompt_bytes": 225, "gen_bytes": 128,
+ "note": "decode B/s excludes prefill; agg = B*127/decode_s for BLT, B*decoded_bytes/decode_s for Llama (128 tokens/seq)",
+ "blt1b": {
+  "naive_batched_B8_agg_prior": 154,
+  "batched_eager_dynamic": {"B1": 57.0, "B8_agg": 306.7, "B32_agg": 1120.6},
+  "static_eager": {"B1": 58.6, "B8_agg": 324, "B32_agg": 1194},
+  "static_compile": {"B1": 167.3, "B8_agg": 757, "B32_agg": 2162},
+  "static_graph": {"B1": 180.2, "B8_agg": 728, "B32_agg": 1975},
+  "correctness": "B1 exact vs CachedBLT all modes; B8/B32 bf16 batch numerics, first divergence row2 token54 (compile/graph), logit diffs ~0.1 from step 0"
+ },
+ "llama32_1b": {"B1_eager": 599, "B1_graph": 936, "B8_eager_agg": 5123, "B8_compile_agg": 7280, "B32_eager_agg": 18920, "B32_compile_agg": 23230, "peak_GB": 3.1},
+ "blt7b": {
+  "static_eager": {"B1": 56.1, "B8_agg": 233},
+  "static_compile": {"B1": 98.2, "B8_agg": 306},
+  "static_graph": {"B1": 101.4, "B8_agg": 297},
+  "correctness": "row0 exact vs CachedBLT all modes incl B8",
+  "peak_GB": 25.7
+ },
+ "llama31_8b": {"B1_eager": 159, "B1_graph": 167, "B8_eager_agg": 1241, "B8_compile_agg": 1795, "B32_eager_agg": 6091, "B32_compile_agg": 5653, "peak_GB": 17.6},
+ "profile_60_steps": {
+  "blt1b_B8_eager": {"cpu_ms_step": 31.8, "cuda_ms_step": 10.7, "matmuls_step": 378},
+  "blt1b_B8_compile": {"cpu_ms_step": 13.3, "cuda_ms_step": 7.8},
+  "blt1b_B1_graph": {"cpu_ms_step": 7.2, "cuda_ms_step": 5.2},
+  "blt1b_B1_compile": {"cpu_ms_step": 9.9, "cuda_ms_step": 3.5}
+ }
+}

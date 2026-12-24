@@ -1,0 +1,249 @@
+{
+ "meta": {
+  "blt": "itazap/blt-1b-hf",
+  "llama": "unsloth/Llama-3.2-1B",
+  "dtype": "bf16",
+  "mc_shots": 0,
+  "blt_config": {
+   "patching_threshold": "1.335442066192627",
+   "patch_size": "4",
+   "patching_mode": "entropy",
+   "max_patch_length": "None"
+  },
+  "blt_probe_ids": [
+   1,
+   76,
+   105,
+   112,
+   112,
+   115,
+   48,
+   36,
+   123,
+   115,
+   118,
+   112,
+   104,
+   37,
+   36,
+   103,
+   101,
+   106,
+   199,
+   173
+  ],
+  "bpb_chunk_bytes": 1000
+ },
+ "bpb": {
+  "wikitext": {
+   "blt": 1.1852,
+   "bytes": 70189,
+   "llama": 0.9979
+  },
+  "wikitext_noised": {
+   "blt": 1.5903,
+   "bytes": 60097,
+   "llama": 1.4507
+  },
+  "code_humaneval": {
+   "blt": 0.9613,
+   "bytes": 70030,
+   "llama": 0.6106
+  },
+  "wikipedia_ja": {
+   "blt": 1.6082,
+   "bytes": 113679,
+   "llama": 1.0243
+  },
+  "wikipedia_es": {
+   "blt": 1.165,
+   "bytes": 40787,
+   "llama": 0.9005
+  },
+  "wikipedia_ar": {
+   "blt": 1.2638,
+   "bytes": 72334,
+   "llama": 0.872
+  }
+ },
+ "mc": {
+  "arc_easy": {
+   "blt": {
+    "acc": 0.682,
+    "acc_len_norm": 0.644,
+    "n": 500,
+    "secs": 102.5
+   },
+   "llama": {
+    "acc": 0.64,
+    "acc_len_norm": 0.618,
+    "n": 500,
+    "secs": 35.9
+   }
+  },
+  "arc_challenge": {
+   "blt": {
+    "acc": 0.346,
+    "acc_len_norm": 0.366,
+    "n": 500,
+    "secs": 102.3
+   },
+   "llama": {
+    "acc": 0.29,
+    "acc_len_norm": 0.362,
+    "n": 500,
+    "secs": 36.2
+   }
+  },
+  "hellaswag": {
+   "blt": {
+    "acc": 0.446,
+    "acc_len_norm": 0.562,
+    "n": 500,
+    "secs": 102.0
+   },
+   "llama": {
+    "acc": 0.432,
+    "acc_len_norm": 0.532,
+    "n": 500,
+    "secs": 37.5
+   }
+  },
+  "mmlu_0shot": {
+   "blt": {
+    "acc": 0.286,
+    "acc_len_norm": 0.286,
+    "n": 500,
+    "secs": 103.6
+   },
+   "llama": {
+    "acc": 0.424,
+    "acc_len_norm": 0.424,
+    "n": 500,
+    "secs": 37.1
+   }
+  },
+  "char_count": {
+   "blt": {
+    "acc": 0.18,
+    "acc_len_norm": 0.18,
+    "n": 200,
+    "secs": 101.9
+   },
+   "llama": {
+    "acc": 0.415,
+    "acc_len_norm": 0.415,
+    "n": 200,
+    "secs": 36.5
+   }
+  },
+  "char_spell_mc": {
+   "blt": {
+    "acc": 0.95,
+    "acc_len_norm": 0.95,
+    "n": 200,
+    "secs": 30.5
+   },
+   "llama": {
+    "acc": 0.81,
+    "acc_len_norm": 0.84,
+    "n": 200,
+    "secs": 10.9
+   }
+  },
+  "piqa": {
+   "blt": {
+    "acc": 0.754,
+    "acc_len_norm": 0.774,
+    "n": 500,
+    "secs": 50.7
+   },
+   "llama": {
+    "acc": 0.762,
+    "acc_len_norm": 0.76,
+    "n": 500,
+    "secs": 17.2
+   }
+  }
+ },
+ "generation_note": "see quality_generations.json",
+ "theta_sweep": {
+  "default": 1.335442066192627,
+  "points": [
+   {
+    "threshold": 0.6677210330963135,
+    "mult": 0.5,
+    "wikitext_bpb_22kb": 1.1703,
+    "decode_bytes_per_s_incl_prefill": 28.9
+   },
+   {
+    "threshold": 1.0015815496444702,
+    "mult": 0.75,
+    "wikitext_bpb_22kb": 1.1658,
+    "decode_bytes_per_s_incl_prefill": 32.8
+   },
+   {
+    "threshold": 1.335442066192627,
+    "mult": 1.0,
+    "wikitext_bpb_22kb": 1.1685,
+    "decode_bytes_per_s_incl_prefill": 33.7
+   },
+   {
+    "threshold": 2.0031630992889404,
+    "mult": 1.5,
+    "wikitext_bpb_22kb": 1.1987,
+    "decode_bytes_per_s_incl_prefill": 38.7
+   },
+   {
+    "threshold": 2.670884132385254,
+    "mult": 2.0,
+    "wikitext_bpb_22kb": 1.3573,
+    "decode_bytes_per_s_incl_prefill": 43.0
+   }
+  ],
+  "note": "BPB 1000-byte chunks; decode cached eager incl prefill, 128B"
+ },
+ "batch8": {
+  "llama": {
+   "secs": 1.04,
+   "agg_bytes_per_s": 1701.9
+  },
+  "blt": {
+   "secs": 6.64,
+   "agg_bytes_per_s": 154.3,
+   "path": "naive use_cache=False batched"
+  }
+ },
+ "bpb_chunk2048_superseded": {
+  "wikitext": {
+   "blt": 1.4468,
+   "bytes": 70189,
+   "llama": 0.8918
+  },
+  "wikitext_noised": {
+   "blt": 1.8441,
+   "bytes": 60094,
+   "llama": 1.3283
+  },
+  "code_humaneval": {
+   "blt": 1.4308,
+   "bytes": 70030,
+   "llama": 0.5365
+  },
+  "wikipedia_ja": {
+   "blt": 2.0539,
+   "bytes": 113778,
+   "llama": 0.9597
+  },
+  "wikipedia_es": {
+   "blt": 1.3914,
+   "bytes": 40789,
+   "llama": 0.8355
+  },
+  "wikipedia_ar": {
+   "blt": 1.4426,
+   "bytes": 72348,
+   "llama": 0.8164
+  }
+ }
+}

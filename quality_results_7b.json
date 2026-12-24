@@ -1,0 +1,220 @@
+{
+ "meta": {
+  "blt": "itazap/blt-7b-hf",
+  "llama": "NousResearch/Meta-Llama-3.1-8B",
+  "dtype": "bf16",
+  "mc_shots": 0,
+  "blt_config": {
+   "patching_threshold": "1.335442066192627",
+   "patch_size": "4",
+   "patching_mode": "entropy",
+   "max_patch_length": "None"
+  },
+  "blt_maxseq_fields": {
+   "max_position_embeddings": "4096",
+   "max_length": "20"
+  },
+  "bpb_chunk_bytes": 1000,
+  "blt_probe_ids": [
+   1,
+   76,
+   105,
+   112,
+   112,
+   115,
+   48,
+   36,
+   123,
+   115,
+   118,
+   112,
+   104,
+   37,
+   36,
+   103,
+   101,
+   106,
+   199,
+   173
+  ]
+ },
+ "bpb": {
+  "wikitext": {
+   "blt": 0.9812,
+   "bytes": 70189,
+   "llama": 0.8264
+  },
+  "wikitext_noised": {
+   "blt": 1.3431,
+   "bytes": 60097,
+   "llama": 1.2032
+  },
+  "code_humaneval": {
+   "blt": 0.8895,
+   "bytes": 70030,
+   "llama": 0.5427
+  },
+  "wikipedia_ja": {
+   "blt": 1.4556,
+   "bytes": 113679,
+   "llama": 0.8434
+  },
+  "wikipedia_es": {
+   "blt": 0.9412,
+   "bytes": 40787,
+   "llama": 0.7503
+  },
+  "wikipedia_ar": {
+   "blt": 1.1135,
+   "bytes": 72334,
+   "llama": 0.6914
+  }
+ },
+ "mc": {
+  "arc_easy": {
+   "blt": {
+    "acc": 0.766,
+    "acc_len_norm": 0.752,
+    "n": 500,
+    "secs": 98.2
+   },
+   "llama": {
+    "acc": 0.818,
+    "acc_len_norm": 0.816,
+    "n": 500,
+    "secs": 63.3
+   }
+  },
+  "arc_challenge": {
+   "blt": {
+    "acc": 0.454,
+    "acc_len_norm": 0.474,
+    "n": 500,
+    "secs": 100.5
+   },
+   "llama": {
+    "acc": 0.526,
+    "acc_len_norm": 0.526,
+    "n": 500,
+    "secs": 64.1
+   }
+  },
+  "hellaswag": {
+   "blt": {
+    "acc": 0.494,
+    "acc_len_norm": 0.668,
+    "n": 500,
+    "secs": 101.0
+   },
+   "llama": {
+    "acc": 0.494,
+    "acc_len_norm": 0.658,
+    "n": 500,
+    "secs": 64.6
+   }
+  },
+  "mmlu_0shot": {
+   "blt": {
+    "acc": 0.402,
+    "acc_len_norm": 0.402,
+    "n": 500,
+    "secs": 110.8
+   },
+   "llama": {
+    "acc": 0.604,
+    "acc_len_norm": 0.604,
+    "n": 500,
+    "secs": 67.5
+   }
+  },
+  "char_count": {
+   "blt": {
+    "acc": 0.26,
+    "acc_len_norm": 0.26,
+    "n": 200,
+    "secs": 102.5
+   },
+   "llama": {
+    "acc": 0.415,
+    "acc_len_norm": 0.415,
+    "n": 200,
+    "secs": 67.7
+   }
+  },
+  "char_spell_mc": {
+   "blt": {
+    "acc": 0.975,
+    "acc_len_norm": 0.98,
+    "n": 200,
+    "secs": 29.6
+   },
+   "llama": {
+    "acc": 0.97,
+    "acc_len_norm": 0.975,
+    "n": 200,
+    "secs": 19.4
+   }
+  },
+  "piqa": {
+   "blt": {
+    "acc": 0.8,
+    "acc_len_norm": 0.822,
+    "n": 500,
+    "secs": 49.4
+   },
+   "llama": {
+    "acc": 0.806,
+    "acc_len_norm": 0.832,
+    "n": 500,
+    "secs": 30.9
+   }
+  }
+ },
+ "batch8": {
+  "blt": {
+   "secs": 15.93,
+   "agg_bytes_per_s": 64.3,
+   "path": "naive use_cache=False batched"
+  },
+  "llama": {
+   "secs": 1.89,
+   "agg_bytes_per_s": 904.6
+  }
+ },
+ "theta_sweep": {
+  "default": 1.335442066192627,
+  "points": [
+   {
+    "threshold": 0.6677210330963135,
+    "mult": 0.5,
+    "wikitext_bpb_22kb": 0.9789,
+    "decode_bytes_per_s_incl_prefill": 28.7
+   },
+   {
+    "threshold": 1.0015815496444702,
+    "mult": 0.75,
+    "wikitext_bpb_22kb": 0.9834,
+    "decode_bytes_per_s_incl_prefill": 35.7
+   },
+   {
+    "threshold": 1.335442066192627,
+    "mult": 1.0,
+    "wikitext_bpb_22kb": 0.9919,
+    "decode_bytes_per_s_incl_prefill": 37.3
+   },
+   {
+    "threshold": 2.0031630992889404,
+    "mult": 1.5,
+    "wikitext_bpb_22kb": 1.0368,
+    "decode_bytes_per_s_incl_prefill": 39.9
+   },
+   {
+    "threshold": 2.670884132385254,
+    "mult": 2.0,
+    "wikitext_bpb_22kb": 1.1846,
+    "decode_bytes_per_s_incl_prefill": 45.1
+   }
+  ]
+ },
+ "generation_note": "see quality_generations_7b.json"
+}

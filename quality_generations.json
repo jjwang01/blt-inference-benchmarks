@@ -1,0 +1,386 @@
+[
+ {
+  "category": "qa",
+  "prompt": "Q: What is the capital of France?\nA: Paris\nQ: What is the capital of Japan?\nA: Tokyo\nQ: What is the capital of Australia?\nA:",
+  "blt": {
+   "text": " Canberra\nQ: What is the capital of Canada?\nA: Ottawa\nQ: What is the capital of India?\nA: New Delhi\nQ: What is the capital of Italy?\nA: Rome\nQ: What is the capital of Mexico?\nA: Mexico City\nQ: What is the capital of Spain?\nA: Madrid\nQ: What is the capital ",
+   "secs": 5.99,
+   "bytes_per_s": 42.7,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " Canberra\nQ: What is the capital of the United States?\nA: Washington, D.C.\nQ: What is the capital of the United Kingdom?\nA: London\nQ: What is the capital of the United States?\nA: Washington, D.C.\nQ: What is the capital of the United States?\n",
+   "secs": 0.71,
+   "bytes_per_s": 341.6,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "qa",
+  "prompt": "Q: Who wrote Romeo and Juliet?\nA: William Shakespeare\nQ: Who painted the Mona Lisa?\nA:",
+  "blt": {
+   "text": " Leonardo da Vinci\nQ: Who wrote the Bible?\nA: Moses\nQ: Who wrote the Declaration of Independence?\nA: Thomas Jefferson\nQ: Who wrote the Constitution?\nA: James Madison\nQ: Who wrote the Gettysburg Address?\nA: Abraham Lincoln\nQ: Who wrote the Declaration of In",
+   "secs": 6.3,
+   "bytes_per_s": 40.6,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " Leonardo da Vinci\nQ: Who wrote the Declaration of Independence?\nA: Thomas Jefferson\nQ: Who wrote the Gettysburg Address?\nA: Abraham Lincoln\nQ: Who wrote the Constitution?\nA: James Madison\nQ: Who wrote the Declaration of Independence?\nA: Thomas Jefferson\nQ: Who wrote",
+   "secs": 0.7,
+   "bytes_per_s": 379.3,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "qa",
+  "prompt": "Question: Explain photosynthesis in one sentence.\nAnswer:",
+  "blt": {
+   "text": " Photosynthesis is the process by which plants convert light energy into chemical energy that can be used by the plant to grow and reproduce.\nQuestion: What is the process of photosynthesis in one sentence?\nAnswer: Photosynthesis is the process of converti",
+   "secs": 6.31,
+   "bytes_per_s": 40.6,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " Photosynthesis is the process by which plants and other organisms convert light energy into chemical energy. This process is called photosynthesis because it is the process by which light energy is converted into chemical energy.\nPhotosynthesis is the process by which plants and other organisms convert light energy into chemical energy. This process is called photosynthesis because",
+   "secs": 0.71,
+   "bytes_per_s": 546.1,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "qa",
+  "prompt": "Q: What is 17 + 25?\nA: 42\nQ: What is 13 * 6?\nA:",
+  "blt": {
+   "text": " 72\nQ: What is 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 10 + 1",
+   "secs": 5.75,
+   "bytes_per_s": 44.5,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " 78\nQ: What is 5 + 5?\nA: 10\nQ: What is 3 - 2?\nA: 1\nQ: What is 4 * 4?\nA: 16\nQ: What is 2 + 2?\nA: 4\nQ",
+   "secs": 0.7,
+   "bytes_per_s": 141.9,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "code",
+  "prompt": "def fibonacci(n):\n    \"\"\"Return the nth Fibonacci number.\"\"\"\n",
+  "blt": {
+   "text": "    if n < 0:\n        return None\n    if n == 0:\n        return 0\n    if n == 1:\n        return 1\n    return fibonacci(n - 1) + fibonacci(n - 2)\n\n\ndef fibonacci_recursive(n):\n    \"\"\"Return the nth Fibonacci number.\"\"\"\n    if n < 0:\n        return None\n    ",
+   "secs": 6.25,
+   "bytes_per_s": 40.9,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": "    if n == 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return fibonacci(n-1) + fibonacci(n-2)\n\n",
+   "secs": 0.45,
+   "bytes_per_s": 273.9,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "code",
+  "prompt": "import math\n\ndef is_prime(n):\n",
+  "blt": {
+   "text": "    if n < 2:\n        return False\n    for i in range(2, n):\n        if n % i == 0:\n            return False\n    return True\n\ndef is_palindrome(n):\n    if n < len(n):\n        return True\n    return False\n\ndef is_perfect_square(n):\n    if n < 1:\n        ret",
+   "secs": 6.21,
+   "bytes_per_s": 41.2,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": "    if n < 2:\n        return False\n    for i in range(2, int(math.sqrt(n)) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef is_prime2(n):\n    if n < 2:\n        return False\n    for",
+   "secs": 0.7,
+   "bytes_per_s": 294.3,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "code",
+  "prompt": "class Stack:\n    def __init__(self):\n        self.items = []\n\n    def push(self, x):\n",
+  "blt": {
+   "text": "        self.items.append(x)\n\n    def pop(self):\n        return self.items.pop()\n\n    def peek(self):\n        return self.items[len(self.items) - 1]\n\n    def size(self):\n        return len(self.items)\n\n    def is_empty(self):\n        return self.size() == ",
+   "secs": 5.98,
+   "bytes_per_s": 42.8,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": "        self.items.append(x)\n\n    def pop(self):\n        return self.items.pop()\n\n    def peek(self):\n        return self.items[-1]\n\n    def is_empty(self):\n        return self.items == []\n\n    def size(self):\n        return len(self.items)\n\n    def print_stack(self):\n        print(self.items)\n\n\nclass",
+   "secs": 0.7,
+   "bytes_per_s": 429.1,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "code",
+  "prompt": "# Merge two sorted lists into one sorted list\ndef merge(a, b):\n",
+  "blt": {
+   "text": "    if a == []:\n        return b\n    if b == []:\n        return a\n    if a[0] < b[0]:\n        return a[1:] + merge(a[:1], b[1:])\n    else:\n        return b[1:] + merge(a, b[:1])\n\n# Test cases\na = [1, 2, 3, 4, 5]\nb = [6, 7, 8, 9, 10]\nprint(merge(a, b))\n\n# M",
+   "secs": 6.55,
+   "bytes_per_s": 39.1,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": "    if a == None or b == None:\n        return None\n    if a == b:\n        return a\n    if a.val < b.val:\n        a.next = merge(a.next, b)\n        return a\n    else:\n        b.next = merge(a, b.next)\n        return b\n\ndef",
+   "secs": 0.71,
+   "bytes_per_s": 311.7,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "summary",
+  "prompt": "Article: The city council voted on Tuesday to approve the new library, ending months of debate. The $12 million project will include reading rooms, a cafe, and space for community events. Construction begins in March.\nSummary:",
+  "blt": {
+   "text": " The city council voted on Tuesday to approve the new library, ending months of debate. The $12 million project will include reading rooms, a cafe, and space for community events. Construction begins in March.\n\nThe city council voted on Tuesday to approve ",
+   "secs": 5.69,
+   "bytes_per_s": 45.0,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " The city council voted on Tuesday to approve the new library, ending months of debate. The $12 million project will include reading rooms, a cafe, and space for community events. Construction begins in March.\nThe city council voted on Tuesday to approve the new library, ending months of debate. The $12 million project will",
+   "secs": 0.7,
+   "bytes_per_s": 464.4,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "summary",
+  "prompt": "Article: Scientists reported that ocean temperatures reached record highs for the third consecutive year, raising concerns about coral bleaching and shifting fish populations along the coast.\nSummary:",
+  "blt": {
+   "text": " The ocean temperature reached record highs for the third consecutive year, raising concerns about coral bleaching and shifting fish populations along the coast.\n\nThe ocean temperature reached record highs for the third consecutive year, raising concerns a",
+   "secs": 5.67,
+   "bytes_per_s": 45.2,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " Scientists reported that ocean temperatures reached record highs for the third consecutive year, raising concerns about coral bleaching and shifting fish populations along the coast.\nScientists reported that ocean temperatures reached record highs for the third consecutive year, raising concerns about coral bleaching and shifting fish populations along the coast.\nThe study, published in the journal Nature",
+   "secs": 0.7,
+   "bytes_per_s": 583.0,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "translate",
+  "prompt": "English: The cat is on the table.\nFrench: Le chat est sur la table.\nEnglish: I would like a coffee, please.\nFrench:",
+  "blt": {
+   "text": " Je veux un caf\u00e9, s'il vous pla\u00eet.\nEnglish: The cat is on the table.\nFrench: Le chat est sur la table.\nEnglish: I would like a coffee, please.\nFrench: Je veux un caf\u00e9, s'il vous pla\u00eet.\nEnglish: The cat is on the table.\nFrench: Le chat est sur la table.",
+   "secs": 6.11,
+   "bytes_per_s": 41.9,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " Je voudrais un caf\u00e9, s'il vous pla\u00eet.\nEnglish: I would like a coffee, please.\nFrench: Je voudrais un caf\u00e9, s'il vous pla\u00eet.\nEnglish: I would like a coffee, please.\nFrench: Je voudrais un caf\u00e9, s'il vous pla\u00eet.\nEnglish",
+   "secs": 0.7,
+   "bytes_per_s": 318.6,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "translate",
+  "prompt": "English: Good morning, how are you?\nSpanish: Buenos dias, como estas?\nEnglish: Where is the train station?\nSpanish:",
+  "blt": {
+   "text": " Donde esta el estacion de tren?\nEnglish: Where is the train station?\nSpanish: Donde esta el estacion de tren?\nEnglish: Where is the train station?\nSpanish: Donde esta el estacion de tren?\nEnglish: Where is the train station?\nSpanish: Donde esta el estacio",
+   "secs": 6.15,
+   "bytes_per_s": 41.6,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " \u00bfD\u00f3nde est\u00e1 la estaci\u00f3n?\nEnglish: I am going to the train station.\nSpanish: Voy a la estaci\u00f3n de tren.\nEnglish: I am going to the train station.\nSpanish: Voy a la estaci\u00f3n de tren.\nEnglish: I am going to the train station.\nSpanish: Voy a la",
+   "secs": 0.7,
+   "bytes_per_s": 350.9,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "translate",
+  "prompt": "English: Thank you very much.\nJapanese:",
+  "blt": {
+   "text": " \u3042\u308a\u304c\u3068\u3046\u3054\u3056\u3044\u307e\u3059\u3002\n\nThis is a simple phrase that you can use to say thank you to someone who has done something for you. It is a very common phrase that you will hear in Japanese and is used in a variety of situations. It is also used in a ",
+   "secs": 7.6,
+   "bytes_per_s": 33.7,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " \u3042\u308a\u304c\u3068\u3046\nProducers: Dentsu, Toho, Toho Entertainment, Toho Music, Toho Pictures, Toho Post, Toho Post Production, Toho Production, Toho Production Planning, Toho Production Services, Toho Production Services Planning, Toho Production Services Production, Toho Production Services",
+   "secs": 0.7,
+   "bytes_per_s": 407.2,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "character",
+  "prompt": "Q: How many r's are in \"strawberry\"?\nA: 3\nQ: How many s's are in \"Mississippi\"?\nA:",
+  "blt": {
+   "text": " 2\nQ: How many s's are in \"Mississippi\"?\nA: 2\nQ: How many s's are in \"Mississippi\"?\nA: 2\nQ: How many s's are in \"Mississippi\"?\nA: 2\nQ: How many s's are in \"Mississippi\"?\nA: 2\nQ: How many s's are in \"Mississippi\"?\nA: 2\nQ: How many s's are in \"Mississippi\"?\n",
+   "secs": 5.82,
+   "bytes_per_s": 44.0,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " 2\nQ: How many t's are in \"tangerine\"?\nA: 1\nQ: How many e's are in \"elephant\"?\nA: 1\nQ: How many i's are in \"insect\"?\nA: 1\nQ: How many o's",
+   "secs": 0.71,
+   "bytes_per_s": 192.8,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "character",
+  "prompt": "Spell: banana -> b-a-n-a-n-a\nSpell: committee ->",
+  "blt": {
+   "text": " c-o-m-m-i-t-t-e-e\nSpell: committee -> c-o-m-m-i-t-t-e-e\nSpell: committee -> c-o-m-m-i-t-t-e-e\nSpell: committee -> c-o-m-m-i-t-t-e-e\nSpell: committee -> c-o-m-m-i-t-t-e-e\nSpell: committee -> c-o-m-m-i-t-t-e-e\nSpell: committee -> c-o-m-m-i-t-t-e-e\nSpell: co",
+   "secs": 6.22,
+   "bytes_per_s": 41.2,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " com-mi-ttee\nSpell: committee -> com-mi-ttee\nSpell: committee -> com-mi-ttee\nSpell: committee -> com-mi-ttee\nSpell: committee -> com-mi-ttee\nSpell: committee -> com-mi-ttee\nSpell: committee -> com-mi-t",
+   "secs": 0.7,
+   "bytes_per_s": 285.6,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "character",
+  "prompt": "Reverse the word \"garden\": nedrag\nReverse the word \"purple\":",
+  "blt": {
+   "text": " nedrag\nReverse the word \"strawberry\": nedrag\nReverse the word \"strawberry\": nedrag\nReverse the word \"strawberry\": nedrag\nReverse the word \"strawberry\": nedrag\nReverse the word \"strawberry\": nedrag\nReverse the word \"strawberry\": nedrag\nReverse the word \"st",
+   "secs": 6.1,
+   "bytes_per_s": 41.9,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " purp\nReverse the word \"garden\": neder\nReverse the word \"purple\": purp\nReverse the word \"garden\": neder\nReverse the word \"purple\": purp\nReverse the word \"garden\": neder\nReverse the word \"purple\": purp\nReverse the word \"",
+   "secs": 0.72,
+   "bytes_per_s": 304.8,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "noisy",
+  "prompt": "Q: Whta is teh captial of Frnace?\nA:",
+  "blt": {
+   "text": " Washington D.C.\n\nQ: Whta is teh captial of Frnace?\nA: Washington D.C.\n\nQ: Whta is teh captial of Frnace?\nA: Washington D.C.\n\nQ: Whta is teh captial of Frnace?\nA: Washington D.C.\n\nQ: Whta is teh captial of Frnace?\nA: Washington D.C.\n\nQ: Whta is teh captial",
+   "secs": 6.08,
+   "bytes_per_s": 42.1,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " Paris\nQ: What is the capital of France?\nA: Paris\nQ: What is the capital of France?\nA: Paris\nQ: What is the capital of France?\nA: Paris\nQ: What is the capital of France?\nA: Paris\nQ: What is the capital of France?\nA",
+   "secs": 0.72,
+   "bytes_per_s": 296.5,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "noisy",
+  "prompt": "Teh quik brown fox jmups over teh laxy dog. The next sentence is:",
+  "blt": {
+   "text": " The quik brown fox jmups over teh laxy dog. The next sentence is: The quik brown fox jmups over teh laxy dog. The next sentence is: The quik brown fox jmups over teh laxy dog. The next sentence is: The quik brown fox jmups over teh laxy dog. The next sent",
+   "secs": 5.53,
+   "bytes_per_s": 46.3,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " \"The next sentence is: \"The next sentence is: \"The next sentence is: \"The next sentence is: \"The next sentence is: \"The next sentence is: \"The next sentence is: \"The next sentence is: \"The next sentence is: \"The next sentence is: \"The next sentence",
+   "secs": 0.71,
+   "bytes_per_s": 350.9,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "noisy",
+  "prompt": "PLAESE SUMMARIZE: teh meetng was movd to thursday becasue teh room was bookd.\nSummary:",
+  "blt": {
+   "text": " The meeting was moved to Thursday because the room was booked.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+   "secs": 5.92,
+   "bytes_per_s": 43.3,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " The meeting was moved to Thursday because the room was booked.\nSummary: The meeting was moved to Thursday because the room was booked.\nSummary: The meeting was moved to Thursday because the room was booked.\nSummary: The meeting was moved to Thursday because the room was booked.\nSummary: The meeting was moved to Thursday because the",
+   "secs": 0.71,
+   "bytes_per_s": 470.0,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "reasoning",
+  "prompt": "If a train travels 60 miles per hour for 2.5 hours, how far does it go? Answer:",
+  "blt": {
+   "text": " 120 miles. If a train travels 60 miles per hour for 2.5 hours, how far does it go? Answer: 120 miles. If a train travels 60 miles per hour for 2.5 hours, how far does it go? Answer: 120 miles. If a train travels 60 miles per hour for 2.5 hours, how far do",
+   "secs": 5.72,
+   "bytes_per_s": 44.8,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " 150 miles.\nIf a train travels 60 miles per hour for 2.5 hours, how far does it go? Answer: 150 miles.\nIf a train travels 60 miles per hour for 2.5 hours, how far does it go? Answer: 150 miles.\nIf a train travels",
+   "secs": 0.71,
+   "bytes_per_s": 299.8,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "reasoning",
+  "prompt": "All roses are flowers. Some flowers fade quickly. Can we conclude that some roses fade quickly? Answer:",
+  "blt": {
+   "text": " No. The statement is false. The statement is false because the word \"some\" is ambiguous. It could mean \"some roses are flowers\" or \"some flowers are roses.\" If it means \"some roses are flowers,\" then the statement is true. If it means \"some flowers are ro",
+   "secs": 6.9,
+   "bytes_per_s": 37.1,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " No. Roses are flowers. Some flowers fade quickly. Can we conclude that some roses fade quickly? Answer: No. Roses are flowers. Some flowers fade quickly. Can we conclude that some roses fade quickly? Answer: No. Roses are flowers. Some flowers fade quickly. Can we conclude that some roses fade quickly?",
+   "secs": 0.71,
+   "bytes_per_s": 427.2,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "creative",
+  "prompt": "The old lighthouse keeper climbed the stairs one last time and",
+  "blt": {
+   "text": " stood at the top of the tower. He looked out over the sea and saw the ships and the shore. He saw the lighthouse and the seagulls and the sand and the sky. He saw the sun and the moon and the stars. He saw the storm and the shipwreck and the ship that was",
+   "secs": 7.57,
+   "bytes_per_s": 33.8,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " stood on the top of the tower. He looked out over the sea and saw the lights of the ships. He thought of the many people who had come to this island to work in the lighthouse. He thought of the many people who had died in the lighthouse. He thought of the many people who had been",
+   "secs": 0.7,
+   "bytes_per_s": 399.2,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "creative",
+  "prompt": "In a small village at the edge of the forest, there lived a clockmaker who",
+  "blt": {
+   "text": " was also a master of the art of magic. He was a kind man who loved his village and his family. He was also a man who was very proud of his craft. He was a master of the art of magic and he was also a master of the art of clockmaking. He was a man who love",
+   "secs": 7.54,
+   "bytes_per_s": 33.9,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " was very good at his job. He made clocks for people who lived in the village and for people who lived in the forest. The village people liked their clocks very much and they were very happy to have them. The forest people liked their clocks even more and they were very happy to have them. The clockmaker was",
+   "secs": 0.79,
+   "bytes_per_s": 391.4,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "list",
+  "prompt": "Three primary colors are red, blue, and",
+  "blt": {
+   "text": " yellow. These colors are called primary colors because they cannot be made from any other colors. The colors of light that are made by mixing these three colors are called secondary colors. The secondary colors are green, orange, and violet. The colors of",
+   "secs": 7.04,
+   "bytes_per_s": 36.4,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " yellow. The primary colors are the colors that are used to create other colors. The primary colors are the colors that are used to create other colors. The primary colors are the colors that are used to create other colors. The primary colors are the colors that are used to create other colors. The primary colors are the colors",
+   "secs": 0.72,
+   "bytes_per_s": 460.8,
+   "path": "cached eager generate, 64 tokens"
+  }
+ }
+]

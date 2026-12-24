@@ -1,0 +1,386 @@
+[
+ {
+  "category": "qa",
+  "prompt": "Q: What is the capital of France?\nA: Paris\nQ: What is the capital of Japan?\nA: Tokyo\nQ: What is the capital of Australia?\nA:",
+  "blt": {
+   "text": " Canberra\nQ: What is the capital of Canada?\nA: Ottawa\nQ: What is the capital of India?\nA: New Delhi\nQ: What is the capital of Italy?\nA: Rome\nQ: What is the capital of Germany?\nA: Berlin\nQ: What is the capital of Spain?\nA: Madrid\nQ: What is the capital of N",
+   "secs": 5.81,
+   "bytes_per_s": 44.0,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " Canberra\nQ: What is the capital of the United States?\nA: Washington, D.C.\nQ: What is the capital of Canada?\nA: Ottawa\nQ: What is the capital of Mexico?\nA: Mexico City\nQ: What is the capital of Brazil?\nA: Brasilia\nQ: What",
+   "secs": 1.58,
+   "bytes_per_s": 140.3,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "qa",
+  "prompt": "Q: Who wrote Romeo and Juliet?\nA: William Shakespeare\nQ: Who painted the Mona Lisa?\nA:",
+  "blt": {
+   "text": " Leonardo da Vinci\nQ: Who wrote the story of Cinderella?\nA: Charles Perrault\nQ: Who wrote the story of Snow White?\nA: The Brothers Grimm\nQ: Who wrote the story of Hansel and Gretel?\nA: The Brothers Grimm\nQ: Who wrote the story of The Three Little Pigs?\nA: ",
+   "secs": 6.11,
+   "bytes_per_s": 41.9,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " Leonardo da Vinci\nQ: Who wrote the Declaration of Independence?\nA: Thomas Jefferson\nQ: Who wrote the Star Spangled Banner?\nA: Francis Scott Key\nQ: Who wrote the Constitution?\nA: James Madison\nQ: Who wrote the Gettysburg Address?\nA: Abraham Lincoln\nQ:",
+   "secs": 1.57,
+   "bytes_per_s": 160.0,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "qa",
+  "prompt": "Question: Explain photosynthesis in one sentence.\nAnswer:",
+  "blt": {
+   "text": " Photosynthesis is the process by which plants convert light energy into chemical energy that can be used to fuel the organisms activities.\nQuestion: What is the chemical equation for photosynthesis?\nAnswer: 6CO2 + 6H2O + light energy C6H12O6 + 6O2\nQuestio",
+   "secs": 6.91,
+   "bytes_per_s": 37.0,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " Photosynthesis is the process by which plants use sunlight to make their own food.\nQuestion: What is the process by which plants use sunlight to make their own food?\nAnswer: Photosynthesis is the process by which plants use sunlight to make their own food.\nQuestion: What is the process by which plants use sunlight to make",
+   "secs": 1.56,
+   "bytes_per_s": 207.3,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "qa",
+  "prompt": "Q: What is 17 + 25?\nA: 42\nQ: What is 13 * 6?\nA:",
+  "blt": {
+   "text": " 81\nQ: What is 12 + 12?\nA: 24\nQ: What is 12 + 12?\nA: 24\nQ: What is 12 + 12?\nA: 24\nQ: What is 12 + 12?\nA: 24\nQ: What is 12 + 12?\nA: 24\nQ: What is 12 + 12?\nA: 24\nQ: What is 12 + 12?\nA: 24\nQ: What is 12 + 12?\nA: 24\nQ: What is 12 + 12?\nA: 24\nQ: What is 12 + 12",
+   "secs": 5.98,
+   "bytes_per_s": 42.8,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " 78\nQ: What is 12 / 3?\nA: 4\nQ: What is 12 - 3?\nA: 9\nQ: What is 12 + 3?\nA: 15\nQ: What is 12 * 3?\nA: 36\nQ",
+   "secs": 1.57,
+   "bytes_per_s": 65.7,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "code",
+  "prompt": "def fibonacci(n):\n    \"\"\"Return the nth Fibonacci number.\"\"\"\n",
+  "blt": {
+   "text": "    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n    if n == 0:\n        return 0\n    if n == 1:\n        return 1\n    return fibonacci(n-1) + fibonacci(n-2)\n\ndef fibonacci_generator():\n    \"\"\"Generate an infinite sequence of Fibonacci number",
+   "secs": 6.18,
+   "bytes_per_s": 41.4,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": "    if n == 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return fibonacci(n-1) + fibonacci(n-2)\n",
+   "secs": 1.0,
+   "bytes_per_s": 122.8,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "code",
+  "prompt": "import math\n\ndef is_prime(n):\n",
+  "blt": {
+   "text": "    if n <= 1:\n        return False\n    if n <= 3:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += 6\n    return True\n",
+   "secs": 5.86,
+   "bytes_per_s": 43.7,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": "    if n == 1:\n        return False\n    for i in range(2, int(math.sqrt(n)) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef solution(n, k):\n    answer = 0\n    k = str(k)\n   ",
+   "secs": 1.56,
+   "bytes_per_s": 127.9,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "code",
+  "prompt": "class Stack:\n    def __init__(self):\n        self.items = []\n\n    def push(self, x):\n",
+  "blt": {
+   "text": "        self.items.append(x)\n\n    def pop(self):\n        if self.isEmpty():\n            return None\n        return self.items.pop()\n\n    def peek(self):\n        return self.items[-1]\n\n    def isEmpty(self):\n        return len(self.items) == 0\n\n    def size",
+   "secs": 5.69,
+   "bytes_per_s": 45.0,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": "        self.items.append(x)\n\n    def pop(self):\n        return self.items.pop()\n\n    def peek(self):\n        return self.items[-1]\n\n    def is_empty(self):\n        return self.items == []\n\n    def size(self):\n        return len(self.items)\n\n\ndef is_match(p1, p2):\n    if p",
+   "secs": 1.56,
+   "bytes_per_s": 174.6,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "code",
+  "prompt": "# Merge two sorted lists into one sorted list\ndef merge(a, b):\n",
+  "blt": {
+   "text": "    if not a:\n        return b\n    if not b:\n        return a\n    if a[0] < b[0]:\n        return [a[0]] + merge(a[1:], b)\n    else:\n        return [b[0]] + merge(a, b[1:])\n\n\n# Merge sort algorithm\ndef merge_sort(a):\n    if len(a) <= 1:\n        return a\n   ",
+   "secs": 6.03,
+   "bytes_per_s": 42.5,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": "    c = []\n    while a and b:\n        if a[0] < b[0]:\n            c.append(a.pop(0))\n        else:\n            c.append(b.pop(0))\n    c.extend(a)\n    c.extend(b)\n    return c\n\n# Merge sort\ndef merge_sort(a):\n   ",
+   "secs": 1.56,
+   "bytes_per_s": 134.9,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "summary",
+  "prompt": "Article: The city council voted on Tuesday to approve the new library, ending months of debate. The $12 million project will include reading rooms, a cafe, and space for community events. Construction begins in March.\nSummary:",
+  "blt": {
+   "text": " The city council voted on Tuesday to approve the new library, ending months of debate. The $12 million project will include reading rooms, a cafe, and space for community events. Construction begins in March.\n\n\n\n\n\nWord Count: 199\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+   "secs": 5.62,
+   "bytes_per_s": 45.6,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " The city council voted on Tuesday to approve the new library, ending months of debate. The $12 million project will include reading rooms, a cafe, and space for community events. Construction begins in March.\nThe city council voted on Tuesday to approve the new library, ending months of debate. The $12 million project will",
+   "secs": 1.57,
+   "bytes_per_s": 207.3,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "summary",
+  "prompt": "Article: Scientists reported that ocean temperatures reached record highs for the third consecutive year, raising concerns about coral bleaching and shifting fish populations along the coast.\nSummary:",
+  "blt": {
+   "text": " The article discusses the recent record high ocean temperatures and the impact that they have on coral reefs and fish populations. The article also discusses the impact that the record high ocean temperatures have on the economy and the environment.\n\nArti",
+   "secs": 6.42,
+   "bytes_per_s": 39.9,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " The ocean is warming at an alarming rate, and the consequences are already being felt. The ocean is the largest carbon sink on the planet, and it is also a major source of heat. The ocean is warming at an alarming rate, and the consequences are already being felt. The ocean is the largest carbon sink on the",
+   "secs": 1.56,
+   "bytes_per_s": 197.4,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "translate",
+  "prompt": "English: The cat is on the table.\nFrench: Le chat est sur la table.\nEnglish: I would like a coffee, please.\nFrench:",
+  "blt": {
+   "text": " Je voudrais un caf\u00e9, s'il vous pla\u00eet.\nEnglish: I would like to buy a coffee, please.\nFrench: Je voudrais acheter un caf\u00e9, s'il vous pla\u00eet.\nEnglish: I would like to buy a coffee, please.\nFrench: Je voudrais acheter un caf\u00e9.\nEnglish: I would like to bu",
+   "secs": 6.34,
+   "bytes_per_s": 40.4,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " Je voudrais un caf\u00e9, s'il vous pla\u00eet.\nEnglish: I would like a coffee, please.\nFrench: Je voudrais un caf\u00e9, s'il vous pla\u00eet.\nEnglish: I would like a coffee, please.\nFrench: Je voudrais un caf\u00e9, s'il vous pla\u00eet.\nEnglish",
+   "secs": 1.56,
+   "bytes_per_s": 143.3,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "translate",
+  "prompt": "English: Good morning, how are you?\nSpanish: Buenos dias, como estas?\nEnglish: Where is the train station?\nSpanish:",
+  "blt": {
+   "text": " Donde esta la estacion de tren?\nEnglish: What time is the train?\nSpanish: Que hora es el tren?\nEnglish: Where is the bathroom?\nSpanish: Donde esta el bano?\nEnglish: Where is the bus station?\nSpanish: Donde esta la estacion de autobus?\nEnglish: Where is th",
+   "secs": 6.86,
+   "bytes_per_s": 37.3,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " Donde esta la estacion de tren?\nEnglish: I am from the United States.\nSpanish: Soy de los Estados Unidos.\nEnglish: I am from Spain.\nSpanish: Soy de Espana.",
+   "secs": 1.03,
+   "bytes_per_s": 151.9,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "translate",
+  "prompt": "English: Thank you very much.\nJapanese:",
+  "blt": {
+   "text": " Arigatou gozaimasu.\n\nThe Japanese language is a language spoken by the Japanese people. It is a member of the Japonic language family, which is a language isolate. The Japanese language is written in three different scripts: hiragana, katakana, and kanji.",
+   "secs": 7.48,
+   "bytes_per_s": 34.2,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " Arigatou gozaimasu.\nArigatou gozaimasu is a very common phrase in Japanese. It is used to say thank you. It is also used to say thank you very much. It is a very polite phrase. It is used in formal situations. It is also used in informal",
+   "secs": 1.56,
+   "bytes_per_s": 152.4,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "character",
+  "prompt": "Q: How many r's are in \"strawberry\"?\nA: 3\nQ: How many s's are in \"Mississippi\"?\nA:",
+  "blt": {
+   "text": " 11\nQ: How many t's are in \"Christmas\"?\nA: 2\nQ: How many l's are in \"almost\"?\nA: 3\nQ: How many g's are in \"laughing\"?\nA: 2\nQ: How many f's are in \"of\"?\nA: 1\nQ: How many d's are in \"twelve\"?\nA: 2\nQ: How many a's are in \"alphabet\"?\nA: 11\nQ: How many n's are ",
+   "secs": 6.68,
+   "bytes_per_s": 38.3,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " 4\nQ: How many l's are in \"pencil\"?\nA: 2\nQ: How many t's are in \"tattoo\"?\nA: 2\nQ: How many n's are in \"banana\"?\nA: 2\nQ: How many a's are",
+   "secs": 1.57,
+   "bytes_per_s": 86.9,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "character",
+  "prompt": "Spell: banana -> b-a-n-a-n-a\nSpell: committee ->",
+  "blt": {
+   "text": " c-o-m-m-i-t-t-e-e\nSpell: committee -> c-o-m-m-i-t-t-e-e\nSpell: committee -> c-o-m-m-i-t-t-e-e\nSpell: committee -> c-o-m-m-i-t-t-e-e\nSpell: committee -> c-o-m-m-i-t-t-e-e\nSpell: committee -> c-o-m-m-i-t-t-e-e\nSpell: committee -> c-o-m-m-i-t-t-e-e\nSpell: co",
+   "secs": 5.74,
+   "bytes_per_s": 44.6,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " c-o-m-m-i-t-t-e-e\nSpell: committee -> c-o-m-m-i-t-t-e-e\nSpell: committee -> c-o-m-m-i-t-t-e-e\nSpell: committee -> c-o-m-m-i-t-t-e-e\nSpell: committee -> c-o-m-m-i-t-t-e",
+   "secs": 1.56,
+   "bytes_per_s": 107.5,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "character",
+  "prompt": "Reverse the word \"garden\": nedrag\nReverse the word \"purple\":",
+  "blt": {
+   "text": " elpurp\nReverse the word \"star\": rats\nReverse the word \"start\": trats\nReverse the word \"startle\": eltrats\nReverse the word \"startled\": deltrats\nReverse the word \"startled\": deltrats\nReverse the word \"startled\": deltrats\nReverse the word \"startled\": deltrat",
+   "secs": 7.24,
+   "bytes_per_s": 35.4,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " elpurp\nReverse the word \"garden\": nedrag\nReverse the word \"purple\": elpurp\nReverse the word \"garden\": nedrag\nReverse the word \"purple\": elpurp\nReverse the word \"garden\": nedrag\nReverse the word \"purple\": elpurp\n",
+   "secs": 1.56,
+   "bytes_per_s": 135.6,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "noisy",
+  "prompt": "Q: Whta is teh captial of Frnace?\nA:",
+  "blt": {
+   "text": " Paris\n\nQ: What is the capital of Germany?\nA: Berlin\n\nQ: What is the capital of Italy?\nA: Rome\n\nQ: What is the capital of Spain?\nA: Madrid\n\nQ: What is the capital of Portugal?\nA: Lisbon\n\nQ: What is the capital of Austria?\nA: Vienna\n\nQ: What is the capital ",
+   "secs": 6.09,
+   "bytes_per_s": 42.0,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " Paris\nQ: What is the capital of France?\nA: Paris\nQ: What is the capital of France?\nA: Paris\nQ: What is the capital of France?\nA: Paris\nQ: What is the capital of France?\nA: Paris\nQ: What is the capital of France?\nA",
+   "secs": 1.56,
+   "bytes_per_s": 136.9,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "noisy",
+  "prompt": "Teh quik brown fox jmups over teh laxy dog. The next sentence is:",
+  "blt": {
+   "text": " The quick brown fox jumps over the lazy dog. The next sentence is: The quick brown fox jumps over the lazy dog. The next sentence is: The quick brown fox jumps over the lazy dog. The next sentence is: The quick brown fox jumps over the lazy dog. The next ",
+   "secs": 5.09,
+   "bytes_per_s": 50.3,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox",
+   "secs": 1.56,
+   "bytes_per_s": 185.5,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "noisy",
+  "prompt": "PLAESE SUMMARIZE: teh meetng was movd to thursday becasue teh room was bookd.\nSummary:",
+  "blt": {
+   "text": " teh meetng was movd to thursday becasue teh room was bookd.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+   "secs": 5.09,
+   "bytes_per_s": 50.3,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " The meeting was moved to Thursday because the room was booked.\nPLAESE SUMMARIZE: teh meetng was movd to thursday becasue teh room was bookd.\nSummary: The meeting was moved to Thursday because the room was booked.\nPLAESE SUMMARIZE: teh meetng was movd",
+   "secs": 1.56,
+   "bytes_per_s": 160.6,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "reasoning",
+  "prompt": "If a train travels 60 miles per hour for 2.5 hours, how far does it go? Answer:",
+  "blt": {
+   "text": " 150 miles.\n\nIf a train travels 60 miles per hour for 2.5 hours, how far does it go? Answer: 150 miles. The answer is simple and straightforward. But what if the train travels at a variable rate of speed? The answer is not so simple. The same is true for t",
+   "secs": 6.38,
+   "bytes_per_s": 40.2,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " 150 miles. If a train travels 60 miles per hour for 2.5 hours, how far does it go? Answer: 150 miles. If a train travels 60 miles per hour for 2.5 hours, how far does it go? Answer: 150 miles. If a train travels",
+   "secs": 1.56,
+   "bytes_per_s": 135.6,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "reasoning",
+  "prompt": "All roses are flowers. Some flowers fade quickly. Can we conclude that some roses fade quickly? Answer:",
+  "blt": {
+   "text": " No. The conclusion is not valid because the premises do not support it. The conclusion is not valid because the premises do not support it. The conclusion is not valid because the premises do not support it. The conclusion is not valid because the premise",
+   "secs": 5.82,
+   "bytes_per_s": 44.0,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " No. The conclusion is not valid because the premise is not specific enough. The premise is too general. It is not specific enough to the conclusion. The premise is not specific enough to the conclusion. The premise is not specific enough to the conclusion. The premise is not specific enough to the conclusion. The premise is not",
+   "secs": 1.56,
+   "bytes_per_s": 211.2,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "creative",
+  "prompt": "The old lighthouse keeper climbed the stairs one last time and",
+  "blt": {
+   "text": " stood at the top of the tower. He looked out over the sea and saw the ship that had been sailing towards the shore for the last few hours. He saw the ship crash into the rocks and saw the people on board struggling to stay afloat. He saw the ship sink and",
+   "secs": 7.63,
+   "bytes_per_s": 33.5,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " looked out over the sea. He had been there for so many years, and now it was time to go. He had seen so many ships come and go, and he had helped so many sailors in their time of need. But now it was time for him to move on.\nAs he looked out over the water",
+   "secs": 1.56,
+   "bytes_per_s": 164.4,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "creative",
+  "prompt": "In a small village at the edge of the forest, there lived a clockmaker who",
+  "blt": {
+   "text": " was very poor. He had a wife and two children, a boy and a girl. The clockmaker was a very skilled craftsman, but he was not able to make enough money to support his family. He was always worried about how he would provide for his family.\n\nOne day, the cl",
+   "secs": 6.82,
+   "bytes_per_s": 37.5,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " was known for his skill in creating intricate timepieces. One day, he decided to create a clock that would tell the time in a unique way. He spent months working on the clock, perfecting every detail.\nWhen the clock was finally finished, the clockmaker was proud of his creation. He placed it in the",
+   "secs": 1.56,
+   "bytes_per_s": 192.0,
+   "path": "cached eager generate, 64 tokens"
+  }
+ },
+ {
+  "category": "list",
+  "prompt": "Three primary colors are red, blue, and",
+  "blt": {
+   "text": " yellow. These colors are the basic colors that cannot be made by mixing other colors. The primary colors are used to make all other colors. The secondary colors are orange, green, and purple. These colors are made by mixing two primary colors. The tertiar",
+   "secs": 6.63,
+   "bytes_per_s": 38.6,
+   "path": "cached_decode eager"
+  },
+  "llama": {
+   "text": " yellow. These colors are called primary colors because they cannot be made by mixing other colors. All other colors can be made by mixing these three colors. The primary colors are also called the additive colors because they are the colors of light. When you mix red, blue, and yellow light, you get white light. The",
+   "secs": 1.56,
+   "bytes_per_s": 203.4,
+   "path": "cached eager generate, 64 tokens"
+  }
+ }
+]

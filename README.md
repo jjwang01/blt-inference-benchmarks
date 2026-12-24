@@ -1,0 +1,170 @@
+# BLT Inference Benchmarks
+
+Measured wall-clock, quality, and serving results for the Byte Latent Transformer vs BPE (Llama) at 1B and 7B. Companion visualizer: [blt-patch-visualizer](https://github.com/jjwang01/blt-patch-visualizer).
+
+*December 23, 2026. All experiments run on rented RunPod GPUs (mostly NVIDIA
+L40S 48GB, bf16) for a total spend of ~$3.41. Code and raw data for every
+number below are in this repo.*
+
+## TL;DR
+
+The [BLT paper](https://arxiv.org/abs/2412.09871) reports efficiency in
+FLOPs and never measures wall-clock inference time (the word "latency"
+does not appear; "wall-clock" appears once, in limitations). We measured it.
+
+- **Out of the box, BLT decode is 10–20× slower than Llama per byte**,
+  because Hugging Face's BLT has no working KV cache (`use_cache=True`
+  crashes; generation is full recompute per byte).
+- **Quality is competitive at 1B, slightly behind at 7B** — with the large
+  caveat that the Llama checkpoints trained on far more data.
+- **Serving work closes most of the single-stream gap**: batch-1 BLT-7B
+  decode went 14.6 → 120 B/s, within **1.4×** of graphed Llama-3.1-8B.
+- **Batched throughput remains ~9× behind**, and that part looks
+  structural: with independent patch boundaries, some row in the batch
+  closes a patch nearly every byte, so the global transformer runs every
+  byte-step for the whole batch.
+
+![Decode progression](assets/decode_progression.png)
+
+## Methodology
+
+**Models** (all base models, bf16):
+
+| Pair | BLT | BPE baseline |
+|---|---|---|
+| 1B | `itazap/blt-1b-hf` (4.63B resident incl. hash tables) | `unsloth/Llama-3.2-1B` (1.24B) |
+| 7B | `itazap/blt-7b-hf` (10.65B resident) | `NousResearch/Meta-Llama-3.1-8B` (8.03B) |
+
+**Stack**: transformers 4.57.3 (5.27.1 crashes BLT prefill), PyTorch 2.8,
+L40S unless noted. Speeds are bytes/sec so byte- and token-level models
+compare directly. Decode is greedy; correctness of every optimized path
+was checked for exact greedy match against the naive reference (bf16
+batch-numerics divergence noted where it occurs).
+
+**Quality suite** (`quality_suite.py`, `quality_suite_7b.py`):
+bits-per-byte on held-out slices (WikiText-103 test, deterministically
+noised WikiText, HumanEval code, Wikipedia ja/es/ar; 1000-byte chunks,
+same bytes both models); 0-shot multiple-choice downstream (ARC-Easy/
+Challenge, HellaSwag, PIQA, MMLU, first 500 items, total-logprob and
+per-byte-normalized scoring); character tasks (letter counting, spelling
+MC, n=200); 24 generation prompts across QA/code/summary/translation/
+character/noisy/reasoning/creative, judged pairwise; entropy-threshold
+(θ) sweep; batch-8 throughput.
+
+**Serving work** (`cached_decode.py`, `graph_decode.py`,
+`serving_decode.py`, `serving2_decode.py`): incremental cached decode,
+static caches, `torch.compile`, CUDA graphs, batched decode/prefill —
+each step validated exact before benchmarking.
+
+## 1. Baseline wall-clock (`bench.py`, `bench_results.jsonl`)
+
+1024-byte prompt, 128 generated units, median of 3:
+
+| Model | Prefill B/s | Decode B/s | Peak GB |
+|---|---:|---:|---:|
+| BLT-7B (no cache) | 17,691 | 14.6 | 21.4 |
+| Llama-3.1-8B (cache) | 30,316 | 207 | 16.2 |
+| BLT-1B (no cache) | 33,698 | 30.6 | 9.3 |
+| Llama-3.2-1B (cache) | 115,379 | 603 | 2.6 |
+
+`use_cache=True` for BLT crashes immediately in `DynamicCache`
+construction (`'BltConfig' object has no attribute 'num_hidden_layers'`).
+HF BLT has no working cache path; the flag is broken, not ignored.
+
+## 2. Quality (`quality_results*.json`, `quality_generations*.json`)
+
+![BPB](assets/bpb.png)
+
+Llama wins BPB on every slice at both scales. Smallest gap on noised text
+(+0.14, BLT's claimed home turf), largest on code and Japanese.
+**Confound**: Llama-3.2-1B / 3.1-8B trained on far more data than the BLT
+checkpoints (~15T tokens vs ~4.5T bytes at 7B), so BPB is not
+architecture-pure. This is the comparison a practitioner faces, not the
+paper's FLOP-matched one.
+
+Downstream (0-shot, total-logprob accuracy):
+
+| Task | BLT-1B | Llama-1B | BLT-7B | Llama-8B |
+|---|---:|---:|---:|---:|
+| ARC-Easy | **0.682** | 0.640 | 0.766 | **0.818** |
+| ARC-Challenge | **0.346** | 0.290 | 0.454 | **0.526** |
+| HellaSwag | **0.446** | 0.432 | 0.494 | 0.494 |
+| PIQA | 0.754 | **0.762** | 0.800 | **0.806** |
+| MMLU | 0.286 | **0.424** | 0.402 | **0.604** |
+| Letter counting | 0.180 | **0.415** | 0.260 | **0.415** |
+| Spelling MC | **0.950** | 0.810 | **0.975** | 0.970 |
+
+At 1B BLT wins ARC/HellaSwag/spelling despite worse BPB; at 7B Llama wins
+or ties nearly everything. Letter counting favors Llama at both scales —
+surprising given BLT's character-awareness claims (spelling does favor
+BLT, strongly at 1B). Generation judging: Llama ahead at 1B (arithmetic,
+noisy QA, translation), roughly even at 7B (BLT better code/noisy-input
+normalization/reversal; Llama better arithmetic/counting/fluency).
+
+![Theta sweep](assets/theta_sweep.png)
+
+θ cannot trade its way to Llama's latency: BPB is flat near the default
+threshold and degrades sharply by 2×, while decode gains only ~30–50%.
+
+## 3. Serving systems: closing the gap
+
+**Cached decode** (`cached_decode.py`): per-module KV for
+patcher/encoder/decoder, global-transformer KV over completed patches
+only, temporary open-patch steps truncated back. Exact greedy match vs
+naive; 1.7× at short prompt, no win at long prompt (prefill dominates,
+launch overhead eats FLOP savings).
+
+**Static cache + CUDA graphs** (`graph_decode.py`): Llama-1B 477 → 865 B/s
+(1.82×) with one captured decode-step graph. BLT's full byte step can't be
+one graph (branches on patch closure); compiled submodules reach 72.9 B/s
+exact; graphed submodules sum to a ~128 B/s bound, global transformer the
+bottleneck.
+
+**Phase 1** (`serving_decode.py`): batched cached decode (patch-close +
+open-patch-temp fused into one batched global step, 2 queries/row) +
+static caches with compile/graph per step piece. BLT-1B batch-1 180 B/s,
+batch-8 757 agg, batch-32 2162 agg; BLT-7B batch-1 101 B/s.
+
+**Phase 2** (`serving2_decode.py`): GPU-resident state (whole byte-step =
+one CUDA graph, zero host syncs); exact temp/close merge (decoder needs
+the open patch's global state only on its final byte, and that state
+equals next byte's close-append state — one global query/row/step, and no
+further exact deferral exists); split graphs at batch-1 (global+decoder
+graph only on temp steps, ~30/127); batched prefill (5.7× at B8, 10.5×
+at B32 for 225B prompts).
+
+| Decode B/s (best path) | BLT-1B | Llama-1B | BLT-7B | Llama-8B |
+|---|---:|---:|---:|---:|
+| Batch-1 | 228 | 936 | 120 | 167 |
+| Batch-8 agg | 808 | 7,280 | 342 | 1,795 |
+| Batch-32 agg | 2,540 | 23,230 | — | — |
+
+![Batched throughput](assets/batched_throughput.png)
+
+Approximate stale-k global steps (run global every k-th byte) roughly
+double batched throughput but collapse greedy match to 0.26–0.40 and
+worsen BPB by +0.04 (k=2) to +0.32 (k=8). Not a free lunch.
+
+## Conclusions
+
+1. The paper's FLOP-level parity does not survive contact with current
+   implementations; out of the box the wall-clock gap is 10–20×.
+2. Most of the single-stream gap is engineering, and it closes: 1.4× at
+   7B batch-1 after cached decode + static/graph serving.
+3. The batched gap (~9×) looks structural to independent patch
+   boundaries: global weight reads every byte-step. Only stale or
+   speculative schemes avoid it, at measurable quality cost.
+4. Quality with released checkpoints: competitive at 1B, behind at 7B,
+   confounded by training data. A fair architecture verdict still needs
+   the paper's FLOP-matched pretraining — plus wall-clock measurement
+   the paper omits.
+
+## Reproducing
+
+Each script is self-contained against the checkpoints above:
+`bench.py` (baseline), `cached_decode.py`, `graph_decode.py`,
+`quality_suite.py` / `quality_suite_7b.py`, `serving_bench.py`,
+`serving2_bench.py`. Raw outputs: `bench_results.jsonl`,
+`quality_results*.json`, `quality_generations*.json`,
+`serving_results.json`, `serving2_results.json`. Charts:
+`make_charts.py`. Pin `transformers==4.57.3`.
