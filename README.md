@@ -257,3 +257,19 @@ tables are the free lunch: INT8 lossless in BPB and speed at both
 scales, INT4 nearly so. Caveats: torchao resident GB undercounts, peak
 GB is honest; greedy match drops after first near-tie flip though BPB
 barely moves.
+
+### 4x retrain
+
+`train4x_results.json` / `assets/isoflop_curves_4x.png` (1x dashed).
+Same design, 4x FLOPs (2.084e17 each), cosine stretched. Spend ~$4.33.
+
+Final FineWeb val BPB: **BLT 0.984 vs BPE 1.137 (-0.154)**, up from
+-0.111 at 1x — BLT's lead widens with scale. BLT 786MB vs BPE 1.66GB.
+Below BPE at every checkpoint in both runs, no crossover.
+
+Slices (BLT/BPE, 1x in parentheses): FineWeb 0.984/1.137 (1.188/1.299),
+WikiText 1.249/1.460, noised 1.237/1.639, wiki_es 2.047/2.487, code
+1.653/1.895 (flipped: BLT now wins code), wiki_ja 3.211/3.132 (gap
+narrowed sharply), wiki_ar 2.344/2.212. BLT wins 5 of 7; BPE keeps
+ja/ar on English-only training. Caveats unchanged: single seed, ~100M,
+still ~5-10x under Chinchilla.
