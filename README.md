@@ -232,3 +232,28 @@ training; byte models pay full UTF-8 cost on ja/ar).
 Caveats: single seed, ~100M scale, English-only, far from
 Chinchilla-optimal, not iso-data (BPE saw 2.1x bytes at iso-FLOP).
 Directionally clean, not a scaling law.
+
+## Quantization
+
+`quant_decode.py` / `quant_results.json`. RTX 4090 (bf16 remeasured on
+this pod: BLT-1B B1 256 / B8 909 agg, BLT-7B B1 144 — 4090 beats L40S
+here), serving2 split/graph paths, torchao 0.13 FP8-dynamic /
+INT8-weight-only, manual per-row hash INT8/INT4. Spend ~$0.20.
+
+BLT-1B (B1 / B8 agg / WikiText BPB / resident GB): bf16 256/909/1.1896/9.27;
+global FP8 246/851/1.1910 (slower); global INT8wo 230/730 (slower);
+**hash INT8 253/905/1.1896/6.20** (free 3.1GB); **hash INT4
+250/901/1.1925/4.67** (half memory, +0.003 BPB); local+patcher INT8
+204/812 (much slower); combined 195/763.
+
+BLT-7B B1: bf16 144, BPB 0.9950, peak 21.7GB; **global FP8 199 (+38%)**,
+BPB 0.9954, peak 15.3GB; hash INT8 144, BPB 0.9948, resident
+21.3->17.5GB; **FP8+hash INT8 192 (+33%)**, BPB 0.9956, peak **11.5GB**.
+
+Read: same scale law as speculative decoding — quantizing linears pays
+only when the global transformer dominates the step (7B yes, 1B no;
+kernel overhead eats it). Local/patcher INT8 is a clear loss. Hash
+tables are the free lunch: INT8 lossless in BPB and speed at both
+scales, INT4 nearly so. Caveats: torchao resident GB undercounts, peak
+GB is honest; greedy match drops after first near-tie flip though BPB
+barely moves.
