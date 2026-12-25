@@ -201,3 +201,34 @@ get pricier while the patcher draft doesn't. Batched exact decode already
 amortizes weight reads across rows, leaving speculation nothing to
 reclaim: the same structural wall. Next levers: cheaper verify (unpadded
 global queries, fused hash/cross-attention), distilled draft, tree drafting.
+
+## Iso-FLOP training: small BLT vs BPE
+
+`train_isoflop.py` / `train_results.json` / `assets/isoflop_curves.png`.
+Both trained from scratch on the same FineWeb-Edu stream (English only),
+context 2048 bytes (BLT) / 512 tokens (BPE), same AdamW/cosine, bf16.
+BLT: HF BltForCausalLM, global d768x12 (85.7M), local enc d512x1 + dec
+d512x4 (22.8M), hash tables 6x100k rows (307M sparse, ~0 FLOPs), entropy
+patching (frozen patcher from itazap/blt-1b-hf; facebook/blt-entropy is
+gated), avg patch 3.99 bytes, patch lengths computed in 512-byte windows
+(full-2048 patcher context collapses avg patch to 1.3 bytes). BPE: Llama
+d768x10, 32k BPE trained on corpus slice, tied embeddings, 95.4M,
+4.57 bytes/token. FLOPs analytic 6*active-params*units; hash lookups and
+patcher forward excluded. RTX 4090, total spend ~$1.24.
+
+![Iso-FLOP curves](assets/isoflop_curves.png)
+
+Final val BPB at 5.22e16 training FLOPs each: **BLT 1.188 vs BPE 1.299**
+(-0.111), despite BLT training on less than half the bytes (197MB vs
+417MB; 265 vs 125 MFLOP/byte). BLT below BPE at every comparable FLOP
+checkpoint; no crossover in range.
+
+Final slice BPB (BLT / BPE): FineWeb val 1.188/1.299, WikiText
+1.537/1.709, noised 1.478/1.772, wiki_es 2.571/2.911, wiki_ja
+4.886/3.592, wiki_ar 2.741/2.454, code 2.711/2.284. BLT wins
+English/noised/Spanish; BPE wins Japanese/Arabic/code (English-only
+training; byte models pay full UTF-8 cost on ja/ar).
+
+Caveats: single seed, ~100M scale, English-only, far from
+Chinchilla-optimal, not iso-data (BPE saw 2.1x bytes at iso-FLOP).
+Directionally clean, not a scaling law.

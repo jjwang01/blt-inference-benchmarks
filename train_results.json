@@ -1,0 +1,215 @@
+{
+ "design": {
+  "blt": {
+   "params_M": {
+    "local_encoder": 4.92,
+    "global_transformer": 85.74,
+    "local_decoder": 17.83,
+    "encoder_hash_tok_embedding": 307.21,
+    "lm_head": 0.13
+   },
+   "avg_patch": 3.9939764771925557,
+   "flops_per_byte": 265303963.4028115,
+   "bytes": 196608000,
+   "total_flops": 5.216088163669996e+16,
+   "train_s": 2756.7696590423584
+  },
+  "bpe": {
+   "params_M": {
+    "embed_tokens": 24.58,
+    "layers": 70.79,
+    "norm": 0.0
+   },
+   "bytes_per_token": 4.570999345421677,
+   "flops_per_byte": 125184879.00750563,
+   "steps": 5563,
+   "bytes": 416620041,
+   "total_flops": 5.215452954624e+16,
+   "train_s": 998.2611329555511
+  }
+ },
+ "curves": [
+  {
+   "model": "blt",
+   "step": 1000,
+   "bytes": 16384000,
+   "cum_flops": 4346740136391663.5,
+   "val_bpb": 1.6681,
+   "train_loss": 1.164,
+   "elapsed_s": 227
+  },
+  {
+   "model": "blt",
+   "step": 2000,
+   "bytes": 32768000,
+   "cum_flops": 8693480272783327.0,
+   "val_bpb": 1.5431,
+   "train_loss": 1.0646,
+   "elapsed_s": 456
+  },
+  {
+   "model": "blt",
+   "step": 3000,
+   "bytes": 49152000,
+   "cum_flops": 1.304022040917499e+16,
+   "val_bpb": 1.4737,
+   "train_loss": 1.0193,
+   "elapsed_s": 686
+  },
+  {
+   "model": "blt",
+   "step": 4000,
+   "bytes": 65536000,
+   "cum_flops": 1.7386960545566654e+16,
+   "val_bpb": 1.4108,
+   "train_loss": 0.9756,
+   "elapsed_s": 923
+  },
+  {
+   "model": "blt",
+   "step": 5000,
+   "bytes": 81920000,
+   "cum_flops": 2.1733700681958316e+16,
+   "val_bpb": 1.3615,
+   "train_loss": 0.9333,
+   "elapsed_s": 1158
+  },
+  {
+   "model": "blt",
+   "step": 6000,
+   "bytes": 98304000,
+   "cum_flops": 2.608044081834998e+16,
+   "val_bpb": 1.3173,
+   "train_loss": 0.9128,
+   "elapsed_s": 1388
+  },
+  {
+   "model": "blt",
+   "step": 7000,
+   "bytes": 114688000,
+   "cum_flops": 3.0427180954741644e+16,
+   "val_bpb": 1.2843,
+   "train_loss": 0.8918,
+   "elapsed_s": 1616
+  },
+  {
+   "model": "blt",
+   "step": 8000,
+   "bytes": 131072000,
+   "cum_flops": 3.4773921091133308e+16,
+   "val_bpb": 1.2561,
+   "train_loss": 0.8634,
+   "elapsed_s": 1844
+  },
+  {
+   "model": "blt",
+   "step": 9000,
+   "bytes": 147456000,
+   "cum_flops": 3.912066122752498e+16,
+   "val_bpb": 1.2308,
+   "train_loss": 0.8425,
+   "elapsed_s": 2071
+  },
+  {
+   "model": "blt",
+   "step": 10000,
+   "bytes": 163840000,
+   "cum_flops": 4.346740136391663e+16,
+   "val_bpb": 1.2114,
+   "train_loss": 0.8346,
+   "elapsed_s": 2298
+  },
+  {
+   "model": "blt",
+   "step": 11000,
+   "bytes": 180224000,
+   "cum_flops": 4.7814141500308296e+16,
+   "val_bpb": 1.198,
+   "train_loss": 0.8214,
+   "elapsed_s": 2525
+  },
+  {
+   "model": "blt",
+   "step": 12000,
+   "bytes": 196608000,
+   "cum_flops": 5.216088163669996e+16,
+   "val_bpb": 1.1878,
+   "train_loss": 0.8208,
+   "elapsed_s": 2755
+  },
+  {
+   "model": "bpe",
+   "step": 1000,
+   "bytes": 74891253,
+   "cum_flops": 9375252480000000.0,
+   "val_bpb": 1.6315,
+   "train_loss": 5.2314,
+   "elapsed_s": 179
+  },
+  {
+   "model": "bpe",
+   "step": 2000,
+   "bytes": 149782506,
+   "cum_flops": 1.875050496e+16,
+   "val_bpb": 1.4587,
+   "train_loss": 4.6485,
+   "elapsed_s": 358
+  },
+  {
+   "model": "bpe",
+   "step": 3000,
+   "bytes": 224673759,
+   "cum_flops": 2.812575744e+16,
+   "val_bpb": 1.3742,
+   "train_loss": 4.3767,
+   "elapsed_s": 538
+  },
+  {
+   "model": "bpe",
+   "step": 4000,
+   "bytes": 299565013,
+   "cum_flops": 3.750100992e+16,
+   "val_bpb": 1.3304,
+   "train_loss": 4.1953,
+   "elapsed_s": 717
+  },
+  {
+   "model": "bpe",
+   "step": 5000,
+   "bytes": 374456266,
+   "cum_flops": 4.68762624e+16,
+   "val_bpb": 1.306,
+   "train_loss": 4.1342,
+   "elapsed_s": 896
+  },
+  {
+   "model": "bpe",
+   "step": 5563,
+   "bytes": 416620041,
+   "cum_flops": 5.215452954624e+16,
+   "val_bpb": 1.2992,
+   "train_loss": 4.1128,
+   "elapsed_s": 998
+  }
+ ],
+ "final_eval": {
+  "blt": {
+   "fineweb_val": 1.1878,
+   "wikitext": 1.5373,
+   "noised": 1.4779,
+   "wiki_ja": 4.8856,
+   "wiki_es": 2.5713,
+   "wiki_ar": 2.7405,
+   "code": 2.7107
+  },
+  "bpe": {
+   "fineweb_val": 1.2992,
+   "wikitext": 1.7086,
+   "noised": 1.772,
+   "wiki_ja": 3.592,
+   "wiki_es": 2.911,
+   "wiki_ar": 2.4535,
+   "code": 2.2841
+  }
+ }
+}
